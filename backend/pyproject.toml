@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lipsy"
+version = "0.1.0"
+description = "English to Spanish video dubbing with voice cloning and lipsync"
+requires-python = ">=3.10"
+
+[project.scripts]
+lipsy = "lipsy.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["lipsy*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["fastapi.File", "fastapi.Form"]

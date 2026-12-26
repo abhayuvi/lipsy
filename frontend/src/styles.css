@@ -1,0 +1,55 @@
+:root {
+  --bg: #f6f7f9; --card: #fff; --text: #16181d; --muted: #646b79; --line: #e1e4ea;
+  --accent: #3858e9; --ok: #16794c; --bad: #c0362c;
+  font: 15px/1.5 system-ui, sans-serif;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #111317; --card: #1a1d23; --text: #e8eaef; --muted: #9aa1ae; --line: #2d313a;
+    --accent: #6d86ff; --ok: #4cc38a; --bad: #ff7a70; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); }
+main { max-width: 1150px; margin: 0 auto; padding: 24px 16px; }
+h1 { margin: 0; } h2 { margin: 0 0 8px; font-size: 1.1rem; overflow-wrap: anywhere; }
+.layout { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 800px) { .layout { grid-template-columns: minmax(0, 1fr); } }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+.empty { color: var(--muted); text-align: center; padding: 80px 16px; }
+.muted, .tips, figcaption { color: var(--muted); font-size: 0.9rem; }
+.tips { padding-left: 18px; }
+.error { color: var(--bad); overflow-wrap: anywhere; }
+button, .button { font: inherit; cursor: pointer; border: 1px solid var(--accent); background: var(--accent);
+  color: #fff; border-radius: 8px; padding: 8px 14px; text-decoration: none; display: inline-block; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+button.ghost, button.tab, .history button { background: transparent; color: var(--text); border-color: var(--line); }
+button.tab.active, .history button.active { border-color: var(--accent); }
+button.danger { background: var(--bad); border-color: var(--bad); }
+.row { display: flex; gap: 8px; margin: 10px 0; flex-wrap: wrap; } .between { justify-content: space-between; align-items: center; }
+.tabs { display: flex; gap: 8px; margin-bottom: 10px; }
+.dropzone { display: block; border: 2px dashed var(--line); border-radius: 10px; padding: 32px 12px; text-align: center; cursor: pointer; }
+.dropzone input { display: block; margin: 12px auto 0; max-width: 100%; }
+.check { display: flex; gap: 8px; margin: 8px 0; align-items: flex-start; }
+video { width: 100%; max-height: 420px; background: #000; border-radius: 8px; }
+.mirrored { transform: scaleX(-1); }
+.compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+figure { margin: 0; }
+.history { list-style: none; padding: 0; margin: 0; max-height: 320px; overflow: auto; }
+.history button { width: 100%; display: flex; justify-content: space-between; gap: 8px; margin-bottom: 6px; text-align: left; overflow-wrap: anywhere; }
+.badge { font-size: 0.75rem; border: 1px solid currentColor; border-radius: 99px; padding: 1px 8px; color: var(--muted); height: fit-content; }
+.badge.completed { color: var(--ok); } .badge.failed { color: var(--bad); } .badge.running { color: var(--accent); }
+.pipeline { list-style: none; padding: 0; }
+.pipeline li { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 4px 0; }
+.pipeline .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
+.pipeline .done .dot { background: var(--ok); } .pipeline .running .dot { background: var(--accent); }
+.pipeline .failed .dot { background: var(--bad); }
+.pipeline .name { min-width: 150px; } .pipeline progress { width: 100%; }
+.stats { display: flex; flex-wrap: wrap; gap: 16px; }
+.stats dt { font-size: 0.8rem; color: var(--muted); } .stats dd { margin: 0; font-size: 1.2rem; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+th, td { text-align: left; border-bottom: 1px solid var(--line); padding: 6px; vertical-align: top; }
+.logs { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 8px; }
+.logs select { font: inherit; padding: 6px; width: 100%; min-width: 0; }
+audio { width: 100%; }
+@media (max-width: 500px) { table { display: block; overflow-x: auto; } }
+pre { background: var(--bg); border-radius: 8px; padding: 10px; max-height: 420px; overflow: auto; font-size: 0.78rem; white-space: pre-wrap; overflow-wrap: anywhere; }
